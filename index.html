@@ -75,6 +75,33 @@ body{overflow-x:hidden}
 @media(max-width:600px){.door-panel:before{inset:12px}.door-knob{width:13px;height:13px}.door-left .door-knob{right:14px}.door-right .door-knob{left:14px}.intro .frame{padding:30px 15px}.petal{width:10px;height:15px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}#petal-layer{display:none}}
 
+
+/* Consistent motion and detail across the whole invitation */
+.site{overflow:hidden}
+.hero,.section,footer{position:relative;isolation:isolate}
+.section:not(.dark){background-image:radial-gradient(ellipse at 50% 0%,#fffaf0 0%,#f8f0df 68%)}
+.section.dark{background-image:radial-gradient(ellipse at 50% 0%,#672633 0%,#4b101b 64%)}
+.kicker{display:inline-block;position:relative;padding-bottom:10px}
+.kicker:after{content:"";display:block;width:42px;height:1px;margin:9px auto 0;background:var(--gold);transform-origin:center;animation:goldLineIn 1.2s ease both}
+@keyframes goldLineIn{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+.section h2,.hero .sub{animation:softRise .9s ease both}
+@keyframes softRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.event{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.event:hover{transform:translateY(-6px);box-shadow:0 16px 34px #40121d20;border-color:#b48b45}
+.time{padding:10px 8px;border:1px solid #c9a45c44;background:#ffffff09;border-radius:5px;transition:transform .3s ease,background .3s ease}
+.time:hover{transform:translateY(-5px);background:#ffffff18}
+.maplink,.calendar-add,.calendar-all,.memory-control,.open-btn{transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+.maplink:hover,.calendar-add:hover,.calendar-all:hover,.memory-control:hover,.open-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px #3b101a22}
+.hero{background-attachment:scroll}
+.gallery img{background:#e7d8bf}
+footer .made-by{animation:creditGlow 3s ease-in-out infinite alternate}
+@keyframes creditGlow{from{text-shadow:0 0 0 #c9a45c00}to{text-shadow:0 0 12px #c9a45c66}}
+.reveal{opacity:0;transform:translateY(24px) scale(.99);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.reveal.is-visible{opacity:1;transform:translateY(0) scale(1)}
+.reveal-child{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+.reveal-child.is-visible{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){.event,.time,.maplink,.calendar-add,.calendar-all,.memory-control,.open-btn,.kicker:after,.section h2,.hero .sub,.made-by{animation:none!important;transition:none!important}.reveal,.reveal-child{opacity:1;transform:none}}
+
 </style>
 </head>
 <body>
@@ -101,24 +128,61 @@ body{overflow-x:hidden}
 <footer><div class="eyebrow">With love and blessings</div><div class="script">Aniket & Mahima</div><p>We can't wait to celebrate with you.</p><div class="eyebrow">11 — 12 DECEMBER 2026 · VIJAYAWADA</div><p class="made-by">Made by <strong>Vandan</strong></p></footer>
 </main>
 <button class="sticky" id="music" title="Toggle music" aria-label="Toggle music">♫</button>
-<audio id="song" loop preload="none"><source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_946b9a3a7e.mp3?filename=indian-background-music-124522.mp3" type="audio/mpeg"></audio>
+
 <div id="petal-layer" aria-hidden="true"></div>
 <script>
 const openBtn=document.getElementById('open'),site=document.getElementById('site'),intro=document.getElementById('intro');
-const song=document.getElementById('song'),music=document.getElementById('music');
-let playing=false,opened=false;
-song.volume=.38;
+const music=document.getElementById('music');
+let playing=false,opened=false,audioContext=null,masterGain=null,droneNodes=[],melodyTimer=null,melodyIndex=0;
+const weddingMelody=[293.66,329.63,392.00,440.00,392.00,329.63,293.66,220.00,261.63,293.66,329.63,392.00,329.63,293.66,261.63,220.00];
 function setMusicState(value){playing=value;music.textContent=playing?'Ⅱ':'♫';music.title=playing?'Pause background music':'Play background music';music.setAttribute('aria-label',music.title);music.classList.toggle('music-playing',playing)}
-function startMusic(){const play=song.play();if(play&&typeof play.then==='function'){play.then(()=>setMusicState(true)).catch(()=>setMusicState(false))}else{setMusicState(true)}}
+function makeAudioContext(){
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass)throw new Error('Audio is not supported in this browser.');
+  audioContext=new AudioContextClass();
+  masterGain=audioContext.createGain();
+  masterGain.gain.value=.34;
+  masterGain.connect(audioContext.destination);
+  [146.83,220.00].forEach((frequency,index)=>{
+    const oscillator=audioContext.createOscillator(),gain=audioContext.createGain();
+    oscillator.type=index===0?'sine':'triangle';
+    oscillator.frequency.value=frequency;
+    gain.gain.value=index===0?.035:.012;
+    oscillator.connect(gain);gain.connect(masterGain);oscillator.start();
+    droneNodes.push({oscillator,gain});
+  });
+}
+function playMelodyNote(){
+  if(!audioContext||audioContext.state!=='running')return;
+  const now=audioContext.currentTime,frequency=weddingMelody[melodyIndex++%weddingMelody.length];
+  const oscillator=audioContext.createOscillator(),gain=audioContext.createGain();
+  oscillator.type='triangle';oscillator.frequency.setValueAtTime(frequency,now);
+  gain.gain.setValueAtTime(.0001,now);
+  gain.gain.exponentialRampToValueAtTime(.085,now+.035);
+  gain.gain.exponentialRampToValueAtTime(.0001,now+.58);
+  oscillator.connect(gain);gain.connect(masterGain);
+  oscillator.start(now);oscillator.stop(now+.62);
+}
+async function startMusic(){
+  if(!audioContext)makeAudioContext();
+  await audioContext.resume();
+  if(!melodyTimer){playMelodyNote();melodyTimer=window.setInterval(playMelodyNote,620)}
+  setMusicState(true);
+}
+async function pauseMusic(){
+  if(melodyTimer){window.clearInterval(melodyTimer);melodyTimer=null}
+  if(audioContext&&audioContext.state==='running')await audioContext.suspend();
+  setMusicState(false);
+}
 openBtn.addEventListener('click',()=>{
   if(opened)return;opened=true;openBtn.disabled=true;
-  startMusic();
+  startMusic().catch(()=>setMusicState(false));
   intro.classList.add('opening');
   const delay=window.matchMedia('(prefers-reduced-motion: reduce)').matches?80:1450;
   window.setTimeout(()=>{intro.style.display='none';site.classList.add('show');document.body.classList.add('invitation-open');window.scrollTo(0,0)},delay);
 });
 function tick(){const target=new Date('2026-12-11T10:00:00+05:30').getTime(),now=Date.now(),d=Math.max(0,target-now);const vals=[Math.floor(d/86400000),Math.floor(d%86400000/3600000),Math.floor(d%3600000/60000),Math.floor(d%60000/1000)];document.querySelectorAll('#countdown .time strong').forEach((e,i)=>e.textContent=String(vals[i]).padStart(2,'0'))}tick();setInterval(tick,1000);
-music.addEventListener('click',()=>{if(playing){song.pause();setMusicState(false)}else{startMusic()}});
+music.addEventListener('click',()=>{if(playing){pauseMusic().catch(()=>setMusicState(false))}else{startMusic().catch(()=>setMusicState(false))}});
 const petalLayer=document.getElementById('petal-layer');
 for(let i=0;i<24;i++){const petal=document.createElement('span');petal.className='petal'+(i%5===0?' gold':'');petal.style.setProperty('--petal-x',(Math.random()*100)+'vw');petal.style.setProperty('--petal-duration',(9+Math.random()*13)+'s');petal.style.setProperty('--petal-delay',(-Math.random()*20)+'s');petal.style.setProperty('--petal-drift',(Math.random()*150-75)+'px');petal.style.animationDelay=petal.style.getPropertyValue('--petal-delay');petalLayer.appendChild(petal)}
 
@@ -187,7 +251,10 @@ document.querySelectorAll('[data-calendar-event]').forEach(button=>button.addEve
 }));
 document.getElementById('calendar-all').addEventListener('click',()=>downloadCalendar(weddingCalendarEvents,'Aniket-Mahima-All-Wedding-Events.ics'));
 
-const revealItems=document.querySelectorAll('.hero,.section,footer');
-if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.12});revealItems.forEach(item=>item.classList.add('reveal'));revealItems.forEach(item=>observer.observe(item))}else{revealItems.forEach(item=>item.classList.add('is-visible'))}
+const revealItems=document.querySelectorAll('.hero,.section,footer,.event,.memory-controls,.calendar-toolbar,.maplink,.gallery img');
+if('IntersectionObserver' in window){
+  const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target)}}),{threshold:.12});
+  revealItems.forEach((item,index)=>{item.classList.add('reveal');item.style.transitionDelay=(index%5)*70+'ms';revealObserver.observe(item)});
+}else{revealItems.forEach(item=>item.classList.add('is-visible'))}
 </script>
 </body></html>
