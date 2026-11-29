@@ -30,7 +30,7 @@
 <script>
 const openBtn=document.getElementById('open'),site=document.getElementById('site');
 openBtn.addEventListener('click',()=>{document.getElementById('intro').style.display='none';site.classList.add('show');window.scrollTo(0,0)});
-function tick(){const target=new Date('2026-12-11T09:00:00+05:30').getTime(),now=Date.now(),d=Math.max(0,target-now);const vals=[Math.floor(d/86400000),Math.floor(d%86400000/3600000),Math.floor(d%3600000/60000),Math.floor(d%60000/1000)];document.querySelectorAll('#countdown .time strong').forEach((e,i)=>e.textContent=String(vals[i]).padStart(2,'0'))}tick();setInterval(tick,1000);
+function tick(){const target=new Date('2026-12-11T10:00:00+05:30').getTime(),now=Date.now(),d=Math.max(0,target-now);const vals=[Math.floor(d/86400000),Math.floor(d%86400000/3600000),Math.floor(d%3600000/60000),Math.floor(d%60000/1000)];document.querySelectorAll('#countdown .time strong').forEach((e,i)=>e.textContent=String(vals[i]).padStart(2,'0'))}tick();setInterval(tick,1000);
 const song=document.getElementById('song'),music=document.getElementById('music');let playing=false;music.addEventListener('click',async()=>{try{if(playing){song.pause();playing=false;music.textContent='♫'}else{await song.play();playing=true;music.textContent='Ⅱ'}}catch(e){music.textContent='♫';alert('Music could not be loaded. You can still enjoy the invitation without it.')}});
 </script>
 </body></html>
