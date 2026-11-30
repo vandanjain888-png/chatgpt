@@ -161,40 +161,78 @@ footer .made-by{animation:creditGlow 3s ease-in-out infinite alternate}
 @keyframes coupleNameDown{0%,100%{transform:translateY(-9px)}50%{transform:translateY(9px)}}
 @media(prefers-reduced-motion:reduce){.name-up,.name-down{animation:none}}
 
+
+.language-toggle{position:fixed;top:16px;right:16px;z-index:60;display:flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid var(--gold);border-radius:24px;background:#3c101a;color:#f5dfad;box-shadow:0 4px 16px #16060e55;cursor:pointer;font-family:inherit}
+.language-toggle span{font-family:serif;font-size:21px;font-weight:700;line-height:1}
+.language-toggle small{font-size:10px;letter-spacing:.04em}
+html[lang="hi"] body{font-family:"Noto Sans Devanagari",Inter,sans-serif}
+html[lang="hi"] .script,.name-word{font-family:"Ballet","Great Vibes",cursive}
+html[lang="hi"] .kicker,html[lang="hi"] .eyebrow{letter-spacing:.08em}
+
 </style>
 </head>
 <body>
-<section class="intro" id="intro"><div class="door-panel door-left" aria-hidden="true"><span class="door-knob"></span></div><div class="door-panel door-right" aria-hidden="true"><span class="door-knob"></span></div><div class="frame"><div class="eyebrow">Together with their families</div><div class="script couple-names"><span class="name-word name-up">Aniket</span> <span class="amp">&</span> <span class="name-word name-down">Mahima</span></div><div class="gold-line"></div><div class="sub">INVITE YOU TO CELEBRATE THEIR WEDDING</div><p class="eyebrow" style="margin-top:28px">11 & 12 December 2026 · Vijayawada</p><button class="open-btn" id="open">Open Invitation</button><div class="hint">A CELEBRATION OF LOVE · A NEW BEGINNING</div></div></section>
+<section class="intro" id="intro"><div class="door-panel door-left" aria-hidden="true"><span class="door-knob"></span></div><div class="door-panel door-right" aria-hidden="true"><span class="door-knob"></span></div><div class="frame"><div class="eyebrow" data-i18n="families">Together with their families</div><div class="script couple-names"><span class="name-word name-up">Aniket</span> <span class="amp">&</span> <span class="name-word name-down">Mahima</span></div><div class="gold-line"></div><div class="sub" data-i18n="invite">INVITE YOU TO CELEBRATE THEIR WEDDING</div><p class="eyebrow" style="margin-top:28px">11 & 12 December 2026 · Vijayawada</p><button class="open-btn" id="open" data-i18n="open">Open Invitation</button><div class="hint" data-i18n="hint">A CELEBRATION OF LOVE · A NEW BEGINNING</div></div></section>
 <main class="site" id="site">
-<section class="hero"><div><div class="eyebrow">॥ श्री गणेशाय नमः ॥</div><div class="script couple-names"><span class="name-word name-up">Aniket</span> <span class="amp">&</span> <span class="name-word name-down">Mahima</span></div><div class="gold-line"></div><div class="sub">A ROYAL CELEBRATION OF LOVE</div><p class="eyebrow">11 — 12 DECEMBER 2026</p></div></section>
-<section class="section"><div class="kicker">With the blessings of our families</div><h2>Two hearts, one beautiful journey</h2><p class="lead">With immense joy and the blessings of our loved ones, we invite you to join us as we celebrate the beginning of a lifetime together. Your presence will make our celebration truly special.</p></section>
-<section class="section dark"><div class="kicker">Save the date</div><h2>The Celebration Begins In</h2><div class="countdown" id="countdown"><div class="time"><strong>--</strong><span>Days</span></div><div class="time"><strong>--</strong><span>Hours</span></div><div class="time"><strong>--</strong><span>Minutes</span></div><div class="time"><strong>--</strong><span>Seconds</span></div></div><p class="lead" style="margin-top:26px">11 & 12 December 2026</p></section>
-<section class="section" id="wedding-programme"><div class="kicker">Join us for the festivities</div><h2>Wedding Programme</h2><div class="calendar-toolbar"><button class="calendar-all" id="calendar-all" type="button">＋ Add all events to Calendar</button><p class="calendar-note">Compatible with Apple Calendar on iPhone and Google Calendar on Android</p></div><div class="cards">
-<div class="event"><div class="day">11 DECEMBER 2026</div><h3>Wedding Celebrations</h3><div class="event-list">
-<div class="event-item"><span><b>Mamera</b><small>10:00 AM · 11 Dec</small></span><button class="calendar-add" type="button" data-calendar-event="mamera">＋ Calendar</button></div>
-<div class="event-item"><span><b>Sangeet</b><small>1:00 PM · 11 Dec</small></span><button class="calendar-add" type="button" data-calendar-event="sangeet">＋ Calendar</button></div>
-<div class="event-item"><span><b>Baarat Prasthan</b><small>8:30 PM · 11 Dec</small></span><button class="calendar-add" type="button" data-calendar-event="baraat">＋ Calendar</button></div>
-<div class="event-item"><span><b>Varmala</b><small>10:00 PM · 11 Dec</small></span><button class="calendar-add" type="button" data-calendar-event="vermala">＋ Calendar</button></div>
+<section class="hero"><div><div class="eyebrow">॥ श्री गणेशाय नमः ॥</div><div class="script couple-names"><span class="name-word name-up">Aniket</span> <span class="amp">&</span> <span class="name-word name-down">Mahima</span></div><div class="gold-line"></div><div class="sub" data-i18n="royal">A ROYAL CELEBRATION OF LOVE</div><p class="eyebrow">11 — 12 DECEMBER 2026</p></div></section>
+<section class="section"><div class="kicker" data-i18n="blessings">With the blessings of our families</div><h2 data-i18n="journey">Two hearts, one beautiful journey</h2><p class="lead" data-i18n="welcome">With immense joy and the blessings of our loved ones, we invite you to join us as we celebrate the beginning of a lifetime together. Your presence will make our celebration truly special.</p></section>
+<section class="section dark"><div class="kicker" data-i18n="saveDate">Save the date</div><h2 data-i18n="countTitle">The Celebration Begins In</h2><div class="countdown" id="countdown"><div class="time"><strong>--</strong><span data-i18n="days">Days</span></div><div class="time"><strong>--</strong><span data-i18n="hours">Hours</span></div><div class="time"><strong>--</strong><span data-i18n="minutes">Minutes</span></div><div class="time"><strong>--</strong><span data-i18n="seconds">Seconds</span></div></div><p class="lead" style="margin-top:26px">11 & 12 December 2026</p></section>
+<section class="section" id="wedding-programme"><div class="kicker" data-i18n="festivities">Join us for the festivities</div><h2 data-i18n="programme">Wedding Programme</h2><div class="calendar-toolbar"><button class="calendar-all" id="calendar-all" type="button">＋ Add all events to Calendar</button><p class="calendar-note" data-i18n="calendarCompat">Compatible with Apple Calendar on iPhone and Google Calendar on Android</p></div><div class="cards">
+<div class="event"><div class="day">11 DECEMBER 2026</div><h3 data-i18n="weddingCelebrations">Wedding Celebrations</h3><div class="event-list">
+<div class="event-item"><span><b data-i18n="mamera">Mamera</b><small>10:00 AM · 11 Dec</small></span><button class="calendar-add" type="button" data-calendar-event="mamera" data-i18n="addCalendar">＋ Calendar</button></div>
+<div class="event-item"><span><b data-i18n="sangeet">Sangeet</b><small>1:00 PM · 11 Dec</small></span><button class="calendar-add" type="button" data-calendar-event="sangeet">＋ Calendar</button></div>
+<div class="event-item"><span><b data-i18n="baraat">Baarat Prasthan</b><small>8:30 PM · 11 Dec</small></span><button class="calendar-add" type="button" data-calendar-event="baraat">＋ Calendar</button></div>
+<div class="event-item"><span><b data-i18n="varmala">Varmala</b><small>10:00 PM · 11 Dec</small></span><button class="calendar-add" type="button" data-calendar-event="vermala">＋ Calendar</button></div>
 </div></div>
-<div class="event"><div class="day">12 DECEMBER 2026</div><h3>Wedding & Reception</h3><div class="event-list">
-<div class="event-item"><span><b>Phere</b><small>3:00 AM · 12 Dec</small></span><button class="calendar-add" type="button" data-calendar-event="phere">＋ Calendar</button></div>
-<div class="event-item"><span><b>Reception</b><small>12:00 PM · 12 Dec</small></span><button class="calendar-add" type="button" data-calendar-event="reception">＋ Calendar</button></div>
+<div class="event"><div class="day">12 DECEMBER 2026</div><h3 data-i18n="weddingReception">Wedding & Reception</h3><div class="event-list">
+<div class="event-item"><span><b data-i18n="phere">Phere</b><small>3:00 AM · 12 Dec</small></span><button class="calendar-add" type="button" data-calendar-event="phere">＋ Calendar</button></div>
+<div class="event-item"><span><b data-i18n="reception">Reception</b><small>12:00 PM · 12 Dec</small></span><button class="calendar-add" type="button" data-calendar-event="reception">＋ Calendar</button></div>
 </div></div>
-</div><p class="calendar-note" style="margin:18px auto 0">Calendar entries are saved as event-time reminders in India Standard Time (IST).</p></section>
-<section class="section dark"><div class="kicker">The Wedding Venue</div><h2>Hailand, Vijayawada</h2><p class="lead">We would be delighted to celebrate this special occasion with you. Please use the map link below to find the venue.</p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Hailand%2C%20Vijayawada" target="_blank" rel="noopener">Open Google Maps ↗</a></section>
-<section class="section" id="memory-lane"><div class="kicker">A little glimpse</div><h2>Memory Lane</h2><p class="lead">Little moments, lasting memories. Enjoy one full photo at a time, or swipe and scroll through ANIKET and MAHIMA’s story.</p><div class="memory-carousel"><div class="gallery" id="memory-gallery" aria-label="One-photo-at-a-time Memory Lane gallery"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3MPl1d63hCeRxiQx1KkmjxnHGbM/a394faba-0f18-4e1b-a2d7-9a0fc5d4a0a8.jpg" alt="ANIKET and MAHIMA in festive traditional outfits" loading="lazy" draggable="false"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3MPl1d63hCeRxiQx1KkmjxnHGbM/25b4366d-231b-4741-b85c-82fd4504015f.jpg" alt="ANIKET and MAHIMA sharing a close moment among green tropical plants outdoors" loading="lazy" draggable="false"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3MPl1d63hCeRxiQx1KkmjxnHGbM/85001d0c-5d96-46f6-ab9c-25038264809d.jpg" alt="ANIKET and MAHIMA together in front of a colorful mural" loading="lazy" draggable="false"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3MPl1d63hCeRxiQx1KkmjxnHGbM/cc468d74-77f7-4689-ba17-02f84da0333a.jpg" alt="ANIKET and MAHIMA in a romantic nighttime portrait" loading="lazy" draggable="false"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3MPl1d63hCeRxiQx1KkmjxnHGbM/26aa3783-ede5-47f5-b55b-9b7492564cff.jpg" alt="ANIKET and MAHIMA together at a family celebration" loading="lazy" draggable="false"></div><div class="memory-controls"><button class="memory-control" id="memory-prev" type="button" aria-label="Previous memory">‹</button><span class="memory-status" id="memory-status" aria-live="polite">Memory 1 of 5</span><button class="memory-control" id="memory-next" type="button" aria-label="Next memory">›</button></div><p class="memory-help">Tap a photo to view it larger</p></div></section>
+</div><p class="calendar-note" style="margin:18px auto 0" data-i18n="calendarNote">Calendar entries are saved as event-time reminders in India Standard Time (IST).</p></section>
+<section class="section dark"><div class="kicker" data-i18n="venue">The Wedding Venue</div><h2>Hailand, Vijayawada</h2><p class="lead" data-i18n="venueText">We would be delighted to celebrate this special occasion with you. Please use the map link below to find the venue.</p><a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Hailand%2C%20Vijayawada" target="_blank" rel="noopener" data-i18n="maps">Open Google Maps ↗</a></section>
+<section class="section" id="memory-lane"><div class="kicker" data-i18n="glimpse">A little glimpse</div><h2 data-i18n="memory">Memory Lane</h2><p class="lead" data-i18n="memoryText">Little moments, lasting memories. Enjoy one full photo at a time, or swipe and scroll through ANIKET and MAHIMA’s story.</p><div class="memory-carousel"><div class="gallery" id="memory-gallery" aria-label="One-photo-at-a-time Memory Lane gallery"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3MPl1d63hCeRxiQx1KkmjxnHGbM/a394faba-0f18-4e1b-a2d7-9a0fc5d4a0a8.jpg" alt="ANIKET and MAHIMA in festive traditional outfits" loading="lazy" draggable="false"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3MPl1d63hCeRxiQx1KkmjxnHGbM/25b4366d-231b-4741-b85c-82fd4504015f.jpg" alt="ANIKET and MAHIMA sharing a close moment among green tropical plants outdoors" loading="lazy" draggable="false"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3MPl1d63hCeRxiQx1KkmjxnHGbM/85001d0c-5d96-46f6-ab9c-25038264809d.jpg" alt="ANIKET and MAHIMA together in front of a colorful mural" loading="lazy" draggable="false"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3MPl1d63hCeRxiQx1KkmjxnHGbM/cc468d74-77f7-4689-ba17-02f84da0333a.jpg" alt="ANIKET and MAHIMA in a romantic nighttime portrait" loading="lazy" draggable="false"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3MPl1d63hCeRxiQx1KkmjxnHGbM/26aa3783-ede5-47f5-b55b-9b7492564cff.jpg" alt="ANIKET and MAHIMA together at a family celebration" loading="lazy" draggable="false"></div><div class="memory-controls"><button class="memory-control" id="memory-prev" type="button" aria-label="Previous memory">‹</button><span class="memory-status" id="memory-status" aria-live="polite">Memory 1 of 5</span><button class="memory-control" id="memory-next" type="button" aria-label="Next memory">›</button></div><p class="memory-help" data-i18n="photoHelp">Tap a photo to view it larger</p></div></section>
 <div class="memory-lightbox" id="memory-lightbox" role="dialog" aria-modal="true" aria-label="Memory photo viewer"><button class="memory-close" id="memory-close" type="button" aria-label="Close photo">×</button><img id="memory-large" alt=""></div>
-<footer><div class="eyebrow">With love and blessings</div><div class="script">ANIKET & MAHIMA</div><p>We can't wait to celebrate with you.</p><div class="eyebrow">11 — 12 DECEMBER 2026 · VIJAYAWADA</div><p class="made-by">Made by <strong>Vandan</strong></p></footer>
+<footer><div class="eyebrow" data-i18n="footerBlessing">With love and blessings</div><div class="script">ANIKET & MAHIMA</div><p data-i18n="footerText">We can't wait to celebrate with you.</p><div class="eyebrow">11 — 12 DECEMBER 2026 · VIJAYAWADA</div><p class="made-by"><span data-i18n="madeBy">Made by</span> <strong>Vandan</strong></p></footer>
 </main>
+<button class="language-toggle" id="language-toggle" type="button" aria-label="हिंदी में बदलें" title="हिंदी / English"><span aria-hidden="true">अ</span><small>हिंदी</small></button>
 <button class="sticky" id="music" title="Toggle music" aria-label="Toggle music">♫</button>
 
 <div id="petal-layer" aria-hidden="true"></div>
 <script>
+
+/* English / Hindi language switch */
+const languageToggle=document.getElementById('language-toggle');
+let currentLanguage='en';
+const translations={
+families:'अपने परिवारजनों के साथ',invite:'आपको विवाह समारोह में सादर आमंत्रित करते हैं',open:'निमंत्रण खोलें',hint:'प्रेम का उत्सव · एक नई शुरुआत',royal:'प्रेम का शाही उत्सव',
+blessings:'परिवारों के आशीर्वाद के साथ',journey:'दो दिल, एक खूबसूरत सफ़र',welcome:'अपनों के आशीर्वाद और असीम खुशी के साथ, हम आपको अपने जीवन की नई शुरुआत के इस शुभ अवसर पर आमंत्रित करते हैं। आपकी उपस्थिति हमारे उत्सव को और भी खास बना देगी।',
+saveDate:'तारीख़ याद रखें',countTitle:'समारोह शुरू होने में शेष समय',days:'दिन',hours:'घंटे',minutes:'मिनट',seconds:'सेकंड',
+festivities:'उत्सव में शामिल हों',programme:'विवाह कार्यक्रम',calendarCompat:'iPhone पर Apple Calendar और Android पर Google Calendar के साथ उपयोग योग्य',
+weddingCelebrations:'विवाह समारोह',mamera:'मायरा',sangeet:'संगीत',baraat:'बारात प्रस्थान',varmala:'वरमाला',weddingReception:'विवाह एवं रिसेप्शन',phere:'फेरे',reception:'रिसेप्शन',
+addCalendar:'＋ कैलेंडर में जोड़ें',calendarNote:'कैलेंडर में कार्यक्रम भारतीय मानक समय (IST) के अनुसार रिमाइंडर के रूप में सेव होंगे।',
+venue:'विवाह स्थल',venueText:'इस खास अवसर पर आपके साथ जश्न मनाकर हमें बहुत खुशी होगी। विवाह स्थल तक पहुँचने के लिए नीचे दिए गए मैप लिंक का उपयोग करें।',maps:'गूगल मैप्स खोलें ↗',
+glimpse:'कुछ खूबसूरत झलकियाँ',memory:'यादों का सफ़र',memoryText:'छोटे-छोटे पल, हमेशा रहने वाली यादें। एक बार में एक पूरी तस्वीर देखें या अनिकेत और महिमा की कहानी को स्वाइप करके देखें।',
+photoHelp:'तस्वीर को बड़ा देखने के लिए उस पर टैप करें',footerBlessing:'स्नेह और आशीर्वाद सहित',footerText:'हम आपके साथ इस खुशी को मनाने के लिए उत्सुक हैं।',madeBy:'निर्माण:',
+};
+function setLanguage(lang){
+ currentLanguage=lang;document.documentElement.lang=lang;
+ document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(lang==='hi'&&translations[key])el.textContent=translations[key];else if(lang==='en'){const original=englishText[key];if(original!==undefined)el.textContent=original;}});
+ languageToggle.innerHTML=lang==='en'?'<span aria-hidden="true">अ</span><small>हिंदी</small>':'<span aria-hidden="true">A</span><small>English</small>';
+ languageToggle.setAttribute('aria-label',lang==='en'?'हिंदी में बदलें':'Switch to English');
+ languageToggle.title=lang==='en'?'हिंदी में बदलें':'Switch to English';
+ document.querySelectorAll('#countdown .time span').forEach((el,i)=>{const key=['days','hours','minutes','seconds'][i];el.textContent=lang==='hi'?translations[key]:englishText[key]});
+ memoryStatus.textContent=(lang==='hi'?'तस्वीर ':'Memory ')+(currentMemory+1)+(lang==='hi'?' / ':' of ')+memoryPhotos.length;
+ document.querySelector('.memory-gallery')?.setAttribute('aria-label',lang==='hi'?'यादों की तस्वीरें':'Memory Lane photo gallery');
+}
+const englishText={};
+document.querySelectorAll('[data-i18n]').forEach(el=>englishText[el.dataset.i18n]=el.textContent);
+languageToggle.addEventListener('click',()=>setLanguage(currentLanguage==='en'?'hi':'en'));
+
 const openBtn=document.getElementById('open'),site=document.getElementById('site'),intro=document.getElementById('intro');
 const music=document.getElementById('music');
 let playing=false,opened=false,audioContext=null,masterGain=null,droneNodes=[],melodyTimer=null,melodyIndex=0;
 const weddingMelody=[293.66,329.63,392.00,440.00,392.00,329.63,293.66,220.00,261.63,293.66,329.63,392.00,329.63,293.66,261.63,220.00];
-function setMusicState(value){playing=value;music.textContent=playing?'Ⅱ':'♫';music.title=playing?'Pause background music':'Play background music';music.setAttribute('aria-label',music.title);music.classList.toggle('music-playing',playing)}
+function setMusicState(value){playing=value;music.textContent=playing?'Ⅱ':'♫';music.title=playing?(currentLanguage==='hi'?'संगीत रोकें':'Pause background music'):(currentLanguage==='hi'?'संगीत चलाएँ':'Play background music');music.setAttribute('aria-label',music.title);music.classList.toggle('music-playing',playing)}
 function makeAudioContext(){
   const AudioContextClass=window.AudioContext||window.webkitAudioContext;
   if(!AudioContextClass)throw new Error('Audio is not supported in this browser.');
@@ -255,8 +293,8 @@ const memoryLarge=document.getElementById('memory-large');
 const memoryClose=document.getElementById('memory-close');
 let currentMemory=0,dragStartX=0,dragScrollLeft=0,dragging=false,dragMoved=false,autoMemory=null;
 function memoryStep(){const first=memoryPhotos[0];if(!first)return 0;const style=getComputedStyle(memoryGallery);return first.getBoundingClientRect().width+(parseFloat(style.gap)||0)}
-function updateMemoryStatus(){const center=memoryGallery.scrollLeft+memoryGallery.clientWidth/2;let best=0,bestDistance=Infinity;memoryPhotos.forEach((photo,index)=>{const photoCenter=photo.offsetLeft+photo.offsetWidth/2;const distance=Math.abs(photoCenter-center);if(distance<bestDistance){best=index;bestDistance=distance}});currentMemory=best;memoryStatus.textContent='Memory '+(best+1)+' of '+memoryPhotos.length}
-function moveMemory(direction){const next=(currentMemory+direction+memoryPhotos.length)%memoryPhotos.length;memoryGallery.scrollTo({left:memoryPhotos[next].offsetLeft-(memoryGallery.clientWidth-memoryPhotos[next].offsetWidth)/2,behavior:'smooth'});currentMemory=next;memoryStatus.textContent='Memory '+(next+1)+' of '+memoryPhotos.length}
+function updateMemoryStatus(){const center=memoryGallery.scrollLeft+memoryGallery.clientWidth/2;let best=0,bestDistance=Infinity;memoryPhotos.forEach((photo,index)=>{const photoCenter=photo.offsetLeft+photo.offsetWidth/2;const distance=Math.abs(photoCenter-center);if(distance<bestDistance){best=index;bestDistance=distance}});currentMemory=best;memoryStatus.textContent=currentLanguage==='hi'?'तस्वीर '+(best+1)+' / '+memoryPhotos.length:'Memory '+(best+1)+' of '+memoryPhotos.length}
+function moveMemory(direction){const next=(currentMemory+direction+memoryPhotos.length)%memoryPhotos.length;memoryGallery.scrollTo({left:memoryPhotos[next].offsetLeft-(memoryGallery.clientWidth-memoryPhotos[next].offsetWidth)/2,behavior:'smooth'});currentMemory=next;memoryStatus.textContent=currentLanguage==='hi'?'तस्वीर '+(next+1)+' / '+memoryPhotos.length:'Memory '+(next+1)+' of '+memoryPhotos.length}
 memoryPrev.addEventListener('click',()=>moveMemory(-1));
 memoryNext.addEventListener('click',()=>moveMemory(1));
 memoryGallery.addEventListener('scroll',()=>{window.requestAnimationFrame(updateMemoryStatus)},{passive:true});
