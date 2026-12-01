@@ -297,7 +297,7 @@ function startMusic(){
     kesariyaFrame.allow='autoplay; encrypted-media; picture-in-picture';
     kesariyaFrame.referrerPolicy='strict-origin-when-cross-origin';
     kesariyaFrame.src='https://www.youtube-nocookie.com/embed/'+kesariyaVideoId+'?autoplay=1&controls=0&loop=1&playlist='+kesariyaVideoId+'&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(location.origin);
-    kesariyaFrame.style.cssText='position:fixed;width:1px;height:1px;left:-10px;bottom:0;opacity:0;pointer-events:none;border:0;';
+    kesariyaFrame.style.cssText='position:fixed;width:200px;height:200px;right:0;bottom:0;opacity:0.01;pointer-events:none;border:0;z-index:-1;';
     document.body.appendChild(kesariyaFrame);
   }else{
     sendKesariyaCommand('playVideo');
