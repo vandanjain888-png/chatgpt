@@ -280,7 +280,7 @@ const kesariyaVideoId='g6fnFALEseI';
 function setMusicState(value){
   playing=value;
   music.innerHTML=playing?'<span aria-hidden="true">Ⅱ</span>':'<span aria-hidden="true">♫</span>';
-  music.title=playing?(currentLanguage==='hi'?'केसरिया रोकें':'Pause Kesariya'):(currentLanguage==='hi'?'केसरिया चलाएँ':'Play Kesariya');
+  music.title=playing?(currentLanguage==='hi'?'संगीत रोकें':'Pause background music'):(currentLanguage==='hi'?'संगीत चलाएँ':'Play background music');
   music.setAttribute('aria-label',music.title);
   music.classList.toggle('music-playing',playing);
 }
@@ -296,8 +296,8 @@ function startMusic(){
     kesariyaFrame.width='200';kesariyaFrame.height='200';
     kesariyaFrame.allow='autoplay; encrypted-media; picture-in-picture';
     kesariyaFrame.referrerPolicy='strict-origin-when-cross-origin';
-    kesariyaFrame.src='https://www.youtube-nocookie.com/embed/'+kesariyaVideoId+'?autoplay=1&controls=1&loop=1&playlist='+kesariyaVideoId+'&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(location.origin);
-    kesariyaFrame.style.cssText='position:fixed;width:200px;height:200px;right:16px;bottom:76px;z-index:80;border:2px solid #c9a45c;border-radius:12px;background:#26080f;box-shadow:0 8px 28px #0008;';
+    kesariyaFrame.src='https://www.youtube-nocookie.com/embed/'+kesariyaVideoId+'?autoplay=1&controls=0&loop=1&playlist='+kesariyaVideoId+'&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(location.origin);
+    kesariyaFrame.style.cssText='position:fixed;width:1px;height:1px;left:-10px;bottom:0;opacity:0;pointer-events:none;border:0;';
     document.body.appendChild(kesariyaFrame);
   }else{
     sendKesariyaCommand('playVideo');
