@@ -191,6 +191,19 @@ html[lang="hi"] #footer-couple-names {
 html[lang="hi"] .couple-names{font-size:clamp(2.2rem,7vw,4.8rem)}
 html[lang="hi"] #footer-couple-names{font-size:clamp(2rem,6vw,3rem);font-weight:400}
 
+
+/* Clear, premium music control */
+#music.sticky{
+  width:56px;height:56px;right:18px;bottom:18px;z-index:90;
+  display:grid;place-items:center;border:1.5px solid #e1c17c;
+  background:linear-gradient(145deg,#9b7435,#4b101b);
+  color:#fff1cf;font-size:27px;line-height:1;
+  box-shadow:0 5px 22px #1b080c88;
+}
+#music.sticky span{display:block;transform:translateY(-1px)}
+#music.sticky.music-playing{animation:musicPulse 1.8s ease-in-out infinite}
+@keyframes musicPulse{0%,100%{box-shadow:0 5px 22px #1b080c88}50%{box-shadow:0 5px 28px #d5b56b99}}
+
 </style>
 </head>
 <body>
@@ -263,10 +276,10 @@ languageToggle.addEventListener('click',()=>setLanguage(currentLanguage==='en'?'
 const openBtn=document.getElementById('open'),site=document.getElementById('site'),intro=document.getElementById('intro');
 const music=document.getElementById('music');
 let playing=false,opened=false,kesariyaFrame=null;
-const kesariyaVideoId='g6fnFALEseI';
+const kesariyaVideoId='BddP6PYo2gs';
 function setMusicState(value){
   playing=value;
-  music.textContent=playing?'Ⅱ':'♫';
+  music.innerHTML=playing?'&#10074;&#10074;':'<span aria-hidden="true">♫</span>';
   music.title=playing?(currentLanguage==='hi'?'केसरिया रोकें':'Pause Kesariya'):(currentLanguage==='hi'?'केसरिया चलाएँ':'Play Kesariya');
   music.setAttribute('aria-label',music.title);
   music.classList.toggle('music-playing',playing);
