@@ -217,7 +217,7 @@ html[lang="hi"] #footer-couple-names{font-size:clamp(2rem,6vw,3rem);font-weight:
 <footer><div class="eyebrow" data-i18n="footerBlessing">With love and blessings</div><div class="script" id="footer-couple-names">ANIKET & MAHIMA</div><p data-i18n="footerText">We can't wait to celebrate with you.</p><div class="eyebrow" data-i18n="footerDate">11 — 12 DECEMBER 2026 · VIJAYAWADA</div><p class="made-by"><span data-i18n="madeBy">Made by</span> <strong>Vandan</strong></p></footer>
 </main>
 <button class="language-toggle" id="language-toggle" type="button" aria-label="हिंदी में बदलें" title="हिंदी / English"><span aria-hidden="true">अ</span><small>हिंदी</small></button>
-<button class="sticky" id="music" title="Toggle music" aria-label="Toggle music">♫</button>
+<button class="sticky" id="music" title="Play Kesariya" aria-label="Play Kesariya">♫</button>
 
 <div id="petal-layer" aria-hidden="true"></div>
 <script>
@@ -262,54 +262,39 @@ languageToggle.addEventListener('click',()=>setLanguage(currentLanguage==='en'?'
 
 const openBtn=document.getElementById('open'),site=document.getElementById('site'),intro=document.getElementById('intro');
 const music=document.getElementById('music');
-let playing=false,opened=false,audioContext=null,masterGain=null,droneNodes=[],melodyTimer=null,melodyIndex=0;
-const weddingMelody=[293.66,329.63,392.00,440.00,392.00,329.63,293.66,220.00,261.63,293.66,329.63,392.00,329.63,293.66,261.63,220.00];
-function setMusicState(value){playing=value;music.textContent=playing?'Ⅱ':'♫';music.title=playing?(currentLanguage==='hi'?'संगीत रोकें':'Pause background music'):(currentLanguage==='hi'?'संगीत चलाएँ':'Play background music');music.setAttribute('aria-label',music.title);music.classList.toggle('music-playing',playing)}
-function makeAudioContext(){
-  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-  if(!AudioContextClass)throw new Error('Audio is not supported in this browser.');
-  audioContext=new AudioContextClass();
-  masterGain=audioContext.createGain();
-  masterGain.gain.value=.5;
-  masterGain.connect(audioContext.destination);
-  [146.83,220.00].forEach((frequency,index)=>{
-    const oscillator=audioContext.createOscillator(),gain=audioContext.createGain();
-    oscillator.type=index===0?'sine':'triangle';
-    oscillator.frequency.value=frequency;
-    gain.gain.value=index===0?.04:.018;
-    oscillator.connect(gain);gain.connect(masterGain);oscillator.start();
-    droneNodes.push({oscillator,gain});
-  });
+let playing=false,opened=false,kesariyaFrame=null;
+const kesariyaVideoId='g6fnFALEseI';
+function setMusicState(value){
+  playing=value;
+  music.textContent=playing?'Ⅱ':'♫';
+  music.title=playing?(currentLanguage==='hi'?'केसरिया रोकें':'Pause Kesariya'):(currentLanguage==='hi'?'केसरिया चलाएँ':'Play Kesariya');
+  music.setAttribute('aria-label',music.title);
+  music.classList.toggle('music-playing',playing);
 }
-function playMelodyNote(){
-  if(!audioContext||audioContext.state!=='running')return;
-  const now=audioContext.currentTime,frequency=weddingMelody[melodyIndex++%weddingMelody.length];
-  const oscillator=audioContext.createOscillator(),gain=audioContext.createGain();
-  oscillator.type='triangle';oscillator.frequency.setValueAtTime(frequency,now);
-  gain.gain.setValueAtTime(.0001,now);
-  gain.gain.exponentialRampToValueAtTime(.13,now+.035);
-  gain.gain.exponentialRampToValueAtTime(.0001,now+.58);
-  oscillator.connect(gain);gain.connect(masterGain);
-  oscillator.start(now);oscillator.stop(now+.62);
+function sendKesariyaCommand(command){
+  if(kesariyaFrame&&kesariyaFrame.contentWindow){
+    kesariyaFrame.contentWindow.postMessage(JSON.stringify({event:'command',func:command,args:[]}), '*');
+  }
 }
-async function startMusic(){
-  if(!audioContext)makeAudioContext();
-  await audioContext.resume();
-  if(!melodyTimer){playMelodyNote();melodyTimer=window.setInterval(playMelodyNote,620)}
+function startMusic(){
+  if(!kesariyaFrame){
+    kesariyaFrame=document.createElement('iframe');
+    kesariyaFrame.title='Kesariya by Arijit Singh — official Sony Music video';
+    kesariyaFrame.width='200';kesariyaFrame.height='200';
+    kesariyaFrame.allow='autoplay; encrypted-media; picture-in-picture';
+    kesariyaFrame.referrerPolicy='strict-origin-when-cross-origin';
+    kesariyaFrame.src='https://www.youtube.com/embed/'+kesariyaVideoId+'?autoplay=1&controls=0&loop=1&playlist='+kesariyaVideoId+'&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(location.origin);
+    kesariyaFrame.style.cssText='position:fixed;width:200px;height:200px;left:-210px;bottom:0;opacity:.01;pointer-events:none;border:0;';
+    document.body.appendChild(kesariyaFrame);
+  }else{
+    sendKesariyaCommand('playVideo');
+  }
   setMusicState(true);
 }
-async function pauseMusic(){
-  if(melodyTimer){window.clearInterval(melodyTimer);melodyTimer=null}
-  if(audioContext&&audioContext.state==='running')await audioContext.suspend();
+function pauseMusic(){
+  sendKesariyaCommand('pauseVideo');
   setMusicState(false);
 }
-openBtn.addEventListener('click',()=>{
-  if(opened)return;opened=true;openBtn.disabled=true;
-  startMusic().catch(()=>setMusicState(false));
-  intro.classList.add('opening');
-  const delay=window.matchMedia('(prefers-reduced-motion: reduce)').matches?80:1450;
-  window.setTimeout(()=>{intro.style.display='none';site.classList.add('show');document.body.classList.add('invitation-open');window.scrollTo(0,0)},delay);
-});
 function tick(){const target=new Date('2026-12-11T10:00:00+05:30').getTime(),now=Date.now(),d=Math.max(0,target-now);const vals=[Math.floor(d/86400000),Math.floor(d%86400000/3600000),Math.floor(d%3600000/60000),Math.floor(d%60000/1000)];document.querySelectorAll('#countdown .time strong').forEach((e,i)=>e.textContent=String(vals[i]).padStart(2,'0'))}tick();setInterval(tick,1000);
 music.addEventListener('click',()=>{if(playing){pauseMusic().catch(()=>setMusicState(false))}else{startMusic().catch(()=>setMusicState(false))}});
 const petalLayer=document.getElementById('petal-layer');
