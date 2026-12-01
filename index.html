@@ -283,8 +283,8 @@ function startMusic(){
     kesariyaFrame.width='200';kesariyaFrame.height='200';
     kesariyaFrame.allow='autoplay; encrypted-media; picture-in-picture';
     kesariyaFrame.referrerPolicy='strict-origin-when-cross-origin';
-    kesariyaFrame.src='https://www.youtube.com/embed/'+kesariyaVideoId+'?autoplay=1&controls=0&loop=1&playlist='+kesariyaVideoId+'&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(location.origin);
-    kesariyaFrame.style.cssText='position:fixed;width:200px;height:200px;left:-210px;bottom:0;opacity:.01;pointer-events:none;border:0;';
+    kesariyaFrame.src='https://www.youtube.com/embed/'+kesariyaVideoId+'?autoplay=1&controls=1&loop=1&playlist='+kesariyaVideoId+'&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(location.origin);
+    kesariyaFrame.style.cssText='position:fixed;width:200px;height:200px;right:16px;bottom:76px;z-index:80;border:2px solid #c9a45c;border-radius:12px;background:#26080f;box-shadow:0 8px 28px #0008;';
     document.body.appendChild(kesariyaFrame);
   }else{
     sendKesariyaCommand('playVideo');
@@ -296,7 +296,7 @@ function pauseMusic(){
   setMusicState(false);
 }
 function tick(){const target=new Date('2026-12-11T10:00:00+05:30').getTime(),now=Date.now(),d=Math.max(0,target-now);const vals=[Math.floor(d/86400000),Math.floor(d%86400000/3600000),Math.floor(d%3600000/60000),Math.floor(d%60000/1000)];document.querySelectorAll('#countdown .time strong').forEach((e,i)=>e.textContent=String(vals[i]).padStart(2,'0'))}tick();setInterval(tick,1000);
-music.addEventListener('click',()=>{if(playing){pauseMusic().catch(()=>setMusicState(false))}else{startMusic().catch(()=>setMusicState(false))}});
+music.addEventListener('click',()=>{if(playing){pauseMusic()}else{startMusic()}});
 const petalLayer=document.getElementById('petal-layer');
 for(let i=0;i<24;i++){const petal=document.createElement('span');petal.className='petal'+(i%5===0?' gold':'');petal.style.setProperty('--petal-x',(Math.random()*100)+'vw');petal.style.setProperty('--petal-duration',(9+Math.random()*13)+'s');petal.style.setProperty('--petal-delay',(-Math.random()*20)+'s');petal.style.setProperty('--petal-drift',(Math.random()*150-75)+'px');petal.style.animationDelay=petal.style.getPropertyValue('--petal-delay');petalLayer.appendChild(petal)}
 
