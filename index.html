@@ -4,7 +4,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#4b101b">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://images.unsplash.com https://d2ol7oe51mr4n9.cloudfront.net; frame-src https://www.youtube-nocookie.com; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="description" content="Wedding invitation of ANIKET and MAHIMA, 11–12 December 2026, Hailand, Vijayawada.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://images.unsplash.com https://d2ol7oe51mr4n9.cloudfront.net; frame-src https://www.youtube-nocookie.com; connect-src 'self'; media-src 'self' blob: https://d2ol7oe51mr4n9.cloudfront.net; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="description" content="Wedding invitation of ANIKET and MAHIMA, 11–12 December 2026, Hailand, Vijayawada.">
 <title>ANIKET ♥ MAHIMA — Wedding Invitation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ballet&family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
@@ -277,8 +277,10 @@ languageToggle.addEventListener('click',()=>setLanguage(currentLanguage==='en'?'
 
 const openBtn=document.getElementById('open'),site=document.getElementById('site'),intro=document.getElementById('intro');
 const music=document.getElementById('music');
-let playing=false,opened=false,kesariyaFrame=null;
-const kesariyaVideoId='g6fnFALEseI';
+let playing=false,opened=false;
+const kesariyaAudio=new Audio('https://d2ol7oe51mr4n9.cloudfront.net/user_3MPl1d63hCeRxiQx1KkmjxnHGbM/724024c1-e615-4b60-8959-016841a21673.mp3');
+kesariyaAudio.preload='auto';
+kesariyaAudio.loop=true;
 function setMusicState(value){
   playing=value;
   music.innerHTML='<span aria-hidden="true">Ⅱ</span>';
@@ -286,28 +288,16 @@ function setMusicState(value){
   music.setAttribute('aria-label',music.title);
   music.classList.toggle('music-playing',playing);
 }
-function sendKesariyaCommand(command){
-  if(kesariyaFrame&&kesariyaFrame.contentWindow){
-    kesariyaFrame.contentWindow.postMessage(JSON.stringify({event:'command',func:command,args:[]}), 'https://www.youtube-nocookie.com');
-  }
-}
 function startMusic(){
-  if(!kesariyaFrame){
-    kesariyaFrame=document.createElement('iframe');
-    kesariyaFrame.title='Kesariya by Arijit Singh — official Sony Music video';
-    kesariyaFrame.width='200';kesariyaFrame.height='200';
-    kesariyaFrame.allow='autoplay; encrypted-media; picture-in-picture';
-    kesariyaFrame.referrerPolicy='strict-origin-when-cross-origin';
-    kesariyaFrame.src='https://www.youtube-nocookie.com/embed/'+kesariyaVideoId+'?autoplay=1&controls=0&loop=1&playlist='+kesariyaVideoId+'&start=9&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(location.origin);
-    kesariyaFrame.style.cssText='position:fixed;width:200px;height:200px;right:0;bottom:0;opacity:0.01;pointer-events:none;border:0;z-index:-1;';
-    document.body.appendChild(kesariyaFrame);
+  const playback=kesariyaAudio.play();
+  if(playback&&typeof playback.then==='function'){
+    playback.then(()=>setMusicState(true)).catch(()=>setMusicState(false));
   }else{
-    sendKesariyaCommand('playVideo');
+    setMusicState(true);
   }
-  setMusicState(true);
 }
 function pauseMusic(){
-  sendKesariyaCommand('pauseVideo');
+  kesariyaAudio.pause();
   setMusicState(false);
 }
 function tick(){const target=new Date('2026-12-11T10:00:00+05:30').getTime(),now=Date.now(),d=Math.max(0,target-now);const vals=[Math.floor(d/86400000),Math.floor(d%86400000/3600000),Math.floor(d%3600000/60000),Math.floor(d%60000/1000)];document.querySelectorAll('#countdown .time strong').forEach((e,i)=>e.textContent=String(vals[i]).padStart(2,'0'))}tick();setInterval(tick,1000);
